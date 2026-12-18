@@ -1,0 +1,38 @@
+name: Calculation or application bug
+ description: Report a reproducible calculation discrepancy or application defect.
+ title: "[Bug]: "
+ labels: ["bug"]
+ body:
+  - type: input
+    id: model
+    attributes:
+      label: Model or feature
+      placeholder: "FSPL, Link Budget, Okumura-Hata, COST-231 Hata..."
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs and units
+      description: Include every input exactly as entered, with units.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result and reference
+      description: Include the expected value and its source or derivation.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
