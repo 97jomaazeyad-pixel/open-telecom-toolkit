@@ -72,7 +72,7 @@ Run `python examples/quickstart.py` after installing the package to print reprod
 
 ## Contributing and security
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md); do not publish credentials or sensitive details in public issues.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. See [MAINTAINERS.md](MAINTAINERS.md) for ownership and support expectations. Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md); do not publish credentials or sensitive details in public issues.
 
 ## Citation
 
