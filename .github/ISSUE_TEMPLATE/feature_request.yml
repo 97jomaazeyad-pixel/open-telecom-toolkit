@@ -1,0 +1,26 @@
+name: Feature request
+ description: Propose a useful RF-planning capability or documentation improvement.
+ title: "[Feature]: "
+ labels: ["enhancement"]
+ body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What engineering or learning task should this feature help with?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the inputs, outputs, units, and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation approach
+      description: What trusted reference, measurement, or test case could validate it?
+    validations:
+      required: true
