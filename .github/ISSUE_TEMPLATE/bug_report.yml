@@ -1,8 +1,7 @@
 name: Calculation or application bug
- description: Report a reproducible calculation discrepancy or application defect.
- title: "[Bug]: "
- labels: ["bug"]
- body:
+description: Report a reproducible calculation discrepancy or application defect.
+title: "[Bug]: "
+body:
   - type: input
     id: model
     attributes:
