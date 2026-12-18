@@ -61,7 +61,13 @@ The formulas and applicability limits are documented in the [Altair WinProp Okum
 - `src/telecom_toolkit/`: calculation library
 - `app/dashboard.py`: Streamlit interface
 - `tests/`: automated regression tests
+- `examples/quickstart.py`: reproducible end-to-end examples
+- `docs/model-assumptions.md`: formulas, units, model limits, and engineering caveats
 - `.github/workflows/tests.yml`: CI on Python 3.10–3.12
+
+## Worked examples and model notes
+
+Run `python examples/quickstart.py` after installing the package to print reproducible FSPL, link-budget, Hata, COST-231, and cell-count examples. See [model assumptions](docs/model-assumptions.md) for equations, units, and limitations.
 
 ## Contributing and security
 
