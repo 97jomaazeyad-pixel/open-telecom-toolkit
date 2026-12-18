@@ -42,8 +42,12 @@ with link_tab:
 with coverage_tab:
     st.subheader("Hata-family Coverage Estimate")
     model = st.selectbox("Propagation model", ["Okumura-Hata", "COST-231 Hata"])
-    default_frequency = 900.0 if model == "Okumura-Hata" else 1800.0
-    frequency = st.number_input("Frequency (MHz)", min_value=150.0, max_value=2000.0, value=default_frequency)
+    if model == "Okumura-Hata":
+        frequency = st.number_input("Frequency (MHz)", min_value=150.0, max_value=1500.0, value=900.0, key="hata_frequency")
+        st.caption("Okumura-Hata conventional frequency range: 150–1500 MHz. The urban baseline uses the small/medium-city correction.")
+    else:
+        frequency = st.number_input("Frequency (MHz)", min_value=1500.0, max_value=2000.0, value=1800.0, key="cost231_frequency")
+        st.caption("COST-231 Hata conventional frequency range: 1500–2000 MHz.")
     base_height = st.number_input("Base station height (m)", min_value=30.0, max_value=200.0, value=50.0)
     mobile_height = st.number_input("Mobile height (m)", min_value=1.0, max_value=10.0, value=1.5)
     max_path_loss = st.number_input("Maximum allowed path loss (dB)", min_value=50.0, value=140.0)
