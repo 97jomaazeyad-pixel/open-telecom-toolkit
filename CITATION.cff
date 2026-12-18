@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this project in academic work, please cite the repository and record the exact version or commit used."
+title: "Open Telecom Network Toolkit"
+type: software
+url: "https://github.com/97jomaazeyad-pixel/open-telecom-toolkit"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-18
+authors:
+  - family-names: "Gomaa"
+    given-names: "Zeyad"
