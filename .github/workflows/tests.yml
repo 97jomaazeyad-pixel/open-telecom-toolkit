@@ -23,5 +23,7 @@ jobs:
         run: python -m pip install -e ".[dashboard,test]"
       - name: Compile project files
         run: python -m compileall -q src app tests examples
+      - name: Run quickstart example
+        run: python examples/quickstart.py
       - name: Run tests
         run: python -m pytest -v
