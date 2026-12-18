@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## 0.1.0-alpha — 2026-12-18
+## 0.1.0a1 (Alpha) — 2026-12-18
 
 - Added FSPL and simplified received-power/link-margin calculations.
 - Added Okumura–Hata and COST-231 Hata path-loss estimates with conventional input-range checks.
