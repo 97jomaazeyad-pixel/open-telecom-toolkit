@@ -26,9 +26,9 @@ def hata_path_loss_db(distance_km, freq_mhz, base_height_m, mobile_height_m, cit
     ahm = _a_mobile(f, hm)
     loss = 69.55 + 26.16*math.log10(f) - 13.82*math.log10(hb) - ahm + (44.9 - 6.55*math.log10(hb))*math.log10(d)
     if city == "suburban":
-        loss -= 2*(math.log10(f/28))**2 - 5.4
+        loss -= 2*(math.log10(f/28))**2 + 5.4
     elif city == "open":
-        loss -= 4.78*math.log10(f)**2 + 18.33*math.log10(f) - 40.94
+        loss -= 4.78*math.log10(f)**2 - 18.33*math.log10(f) + 40.94
     return loss
 
 def cost231_hata_path_loss_db(distance_km, freq_mhz, base_height_m, mobile_height_m, metropolitan=False):
