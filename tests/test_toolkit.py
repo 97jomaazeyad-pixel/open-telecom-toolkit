@@ -28,3 +28,11 @@ def test_cost231_metropolitan_adds_three_db():
 
 def test_cells_needed():
     assert cells_needed(25, 3.11) == 1
+
+
+def test_hata_area_corrections_reduce_urban_loss():
+    urban = hata_path_loss_db(5, 900, 50, 1.5, city="urban")
+    suburban = hata_path_loss_db(5, 900, 50, 1.5, city="suburban")
+    open_area = hata_path_loss_db(5, 900, 50, 1.5, city="open")
+    assert suburban < urban
+    assert open_area < urban
