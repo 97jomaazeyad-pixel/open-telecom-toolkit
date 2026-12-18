@@ -63,6 +63,7 @@ The formulas and applicability limits are documented in the [Altair WinProp Okum
 - `tests/`: automated regression tests
 - `examples/quickstart.py`: reproducible end-to-end examples
 - `docs/model-assumptions.md`: formulas, units, model limits, and engineering caveats
+- `CHANGELOG.md`: alpha release notes and version history
 - `.github/workflows/tests.yml`: CI on Python 3.10–3.12
 
 ## Worked examples and model notes
