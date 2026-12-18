@@ -1,8 +1,7 @@
 name: Feature request
- description: Propose a useful RF-planning capability or documentation improvement.
- title: "[Feature]: "
- labels: ["enhancement"]
- body:
+description: Propose a useful RF-planning capability or documentation improvement.
+title: "[Feature]: "
+body:
   - type: textarea
     id: problem
     attributes:
