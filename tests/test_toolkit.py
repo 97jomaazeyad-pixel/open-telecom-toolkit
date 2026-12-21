@@ -42,10 +42,79 @@ def test_fspl_rejects_invalid_frequency(freq_mhz):
         fspl_db(1, freq_mhz)
 
 
-def test_link_budget_and_margin():
-    rx = received_power_dbm(30, 15, 0, 1, 900, 2)
-    assert rx == pytest.approx(-48.52, abs=0.02)
-    assert link_margin_db(rx, -100) == pytest.approx(51.48, abs=0.02)
+@pytest.mark.parametrize(
+    (
+        "tx_power_dbm",
+        "tx_gain_dbi",
+        "rx_gain_dbi",
+        "distance_km",
+        "freq_mhz",
+        "other_losses_db",
+        "receiver_sensitivity_dbm",
+        "expected_rx_dbm",
+        "expected_margin_db",
+    ),
+    [
+        (30, 15, 0, 1, 900, 2, -100, -48.52, 51.48),
+        (20, 2, 3, 0.5, 1800, 1.5, -90, -68.02, 21.98),
+        (43, 18, 2, 5, 900, 3, -95, -45.50, 49.50),
+        (10, 0, 0, 1, 900, 0, -100, -81.52, 18.48),
+    ],
+)
+def test_link_budget_reference_cases(
+    tx_power_dbm,
+    tx_gain_dbi,
+    rx_gain_dbi,
+    distance_km,
+    freq_mhz,
+    other_losses_db,
+    receiver_sensitivity_dbm,
+    expected_rx_dbm,
+    expected_margin_db,
+):
+    received = received_power_dbm(
+        tx_power_dbm,
+        tx_gain_dbi,
+        rx_gain_dbi,
+        distance_km,
+        freq_mhz,
+        other_losses_db,
+    )
+    assert received == pytest.approx(expected_rx_dbm, abs=0.01)
+    assert link_margin_db(received, receiver_sensitivity_dbm) == pytest.approx(
+        expected_margin_db, abs=0.01
+    )
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["tx_power_dbm", "tx_gain_dbi", "rx_gain_dbi", "other_losses_db"],
+)
+@pytest.mark.parametrize("bad_value", [float("inf"), float("-inf"), float("nan")])
+def test_received_power_rejects_non_finite_budget_terms(field, bad_value):
+    values = {
+        "tx_power_dbm": 30,
+        "tx_gain_dbi": 15,
+        "rx_gain_dbi": 0,
+        "distance_km": 1,
+        "freq_mhz": 900,
+        "other_losses_db": 2,
+    }
+    values[field] = bad_value
+    with pytest.raises(ValueError):
+        received_power_dbm(**values)
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["received_power", "receiver_sensitivity_dbm"],
+)
+@pytest.mark.parametrize("bad_value", [float("inf"), float("-inf"), float("nan")])
+def test_link_margin_rejects_non_finite_inputs(field, bad_value):
+    values = {"received_power": -80, "receiver_sensitivity_dbm": -100}
+    values[field] = bad_value
+    with pytest.raises(ValueError):
+        link_margin_db(**values)
 
 
 def test_hata_returns_finite_value():
