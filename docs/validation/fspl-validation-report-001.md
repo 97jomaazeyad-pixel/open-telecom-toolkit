@@ -110,16 +110,15 @@ For preliminary cellular coverage work, use the project's Okumura–Hata or COST
 
 ## 6. Source-code and automated-test review
 
-The current implementation is in `src/telecom_toolkit/propagation.py`. It converts the inputs to floating-point values and rejects non-finite or non-positive distance and frequency values through the `_positive` helper. Therefore, a statement that the current function accepts zero or negative inputs would be incorrect for the reviewed source version.
+The current implementation is in `src/telecom_toolkit/propagation.py`. It converts the inputs to floating-point values and rejects non-finite or non-positive distance and frequency values through the `_positive` helper.
 
-The current test file, `tests/test_toolkit.py`, includes:
+The current automated test file, `tests/test_toolkit.py`, now includes:
 
-- A numerical FSPL reference assertion for 1 km at 900 MHz, with a 0.02 dB tolerance.
-- A check that zero distance raises `ValueError`.
+- Four parameterized FSPL reference cases: 1 km at 900 MHz, 1 km at 1800 MHz, 5 km at 900 MHz, and 0.5 km at 900 MHz. Each is checked against the rounded reference value with an absolute tolerance of 0.01 dB.
+- Five invalid-distance cases: zero, a negative value, positive infinity, negative infinity, and NaN.
+- The same five invalid-frequency cases.
 
-The other three values in Section 3 are documented calculation examples; they are not all separate FSPL assertions in the current automated test suite. A useful follow-up is to parameterize the four reference cases as regression tests with an explicit tolerance, and to add cases for zero, negative, infinity, and NaN inputs.
-
-No claim is made here about ten additional test cases because their exact input/output records and a reproducible test artifact were not included with the submitted report.
+The invalid-input tests verify that the function raises `ValueError` for these cases. Together, the FSPL-specific parameterized tests cover 14 input cases. These are software regression tests; they do not constitute field measurements or prove prediction accuracy in a real radio environment.
 
 ## 7. Conclusion
 
