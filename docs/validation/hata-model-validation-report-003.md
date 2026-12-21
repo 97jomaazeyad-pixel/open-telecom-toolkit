@@ -139,7 +139,7 @@ The test suite in `tests/test_toolkit.py` has been extended to include:
 
 The project already had numerical reference checks for urban, suburban, and open-area Hata calculations, a COST-231 reference check, and a test confirming the 3 dB metropolitan-centre increment. Existing radius-inversion tests also check that the Hata-family inverse returns the original 5 km distance for a constructed reference target.
 
-The expanded suite has 68 collected test cases after parameter expansion, counting each parameterized input as a separate case. The remote GitHub Actions run must be checked separately before claiming all tests pass.
+The expanded suite has 71 collected test cases after parameter expansion, counting each parameterized input as a separate case. The remote GitHub Actions run must be checked separately before claiming all tests pass.
 
 ## 6. Engineering limitations
 
