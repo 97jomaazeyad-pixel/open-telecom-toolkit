@@ -69,16 +69,21 @@ The formulas and applicability limits are documented in the [Altair WinProp Okum
 
 ## Worked examples and model notes
 
-Run `python examples/quickstart.py` after installing the package to print reproducible FSPL, link-budget, Hata, COST-231, and cell-count examples. See [model assumptions](docs/model-assumptions.md) for equations, units, and limitations. The first numerical check is documented in the [FSPL technical validation report](docs/validation/fspl-validation-report-001.md).
+Run `python examples/quickstart.py` after installing the package to print reproducible FSPL, link-budget, Hata, COST-231, and cell-count examples. See [model assumptions](docs/model-assumptions.md) for equations, units, and limitations.
+
+The project's numerical validation records are available here:
+
+- [Technical Validation Report #001 — FSPL](docs/validation/fspl-validation-report-001.md)
+- [Technical Validation Report #002 — Link Budget](docs/validation/link-budget-validation-report-002.md)
 
 ## Contributing and security
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. See [MAINTAINERS.md](MAINTAINERS.md) for ownership and support expectations. Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md); do not publish credentials or sensitive details in public issues.
+Read `CONTRIBUTING.md` before opening a pull request. See `MAINTAINERS.md` for ownership and support expectations. Please report vulnerabilities privately as described in `SECURITY.md`; do not publish credentials or sensitive details in public issues.
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff) for citation metadata.
+See `CITATION.cff` for citation metadata.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See `LICENSE`.
