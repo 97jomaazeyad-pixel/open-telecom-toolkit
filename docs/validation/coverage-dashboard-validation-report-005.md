@@ -4,7 +4,7 @@
 **Prepared by:** Zeyad (project maintainer)  
 **Report date:** 21 December 2026  
 **Validation type:** Dashboard source review, API integration review, and automated regression tests  
-**Status:** Code and documentation committed; latest CI result pending.
+**Status:** Passed in GitHub Actions on Python 3.10, 3.11, and 3.12; all 96 collected test cases passed in each environment. See [workflow run #54](https://github.com/97jomaazeyad-pixel/open-telecom-toolkit/actions/runs/50786007454).
 
 ## 1. Objective and scope
 
