@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+- Added five technical validation reports covering FSPL, link budget, Hata/COST-231, hexagonal cell-count estimation, and coverage-dashboard integration.
+- Added reference and invalid-input regression tests for FSPL, link budget, propagation-model limits, radius inversion, and hexagonal cell counts.
+- Added finite-number validation to link-budget and coverage calculations.
+- Added environment-aware Okumura-Hata radius inversion and exposed urban, suburban, and open-area choices in the dashboard.
+- Clarified that idealized hexagonal cell count is not a physical base-station site count.
+
 ## 0.1.0a1 (Alpha) — 2026-12-18
 
 - Added FSPL and simplified received-power/link-margin calculations.
