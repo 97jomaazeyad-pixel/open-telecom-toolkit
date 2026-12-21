@@ -181,3 +181,91 @@ def test_cost231_rejects_out_of_range_frequency():
 def test_cells_needed_rejects_nonpositive_area():
     with pytest.raises(ValueError):
         cells_needed(0, 2)
+
+
+
+@pytest.mark.parametrize(
+    ("distance_km", "freq_mhz", "base_height_m", "mobile_height_m", "expected_db"),
+    [
+        (1, 150, 30, 1, 106.96373),
+        (20, 1500, 200, 10, 135.86146),
+    ],
+)
+def test_hata_boundary_reference_cases(
+    distance_km, freq_mhz, base_height_m, mobile_height_m, expected_db
+):
+    result = hata_path_loss_db(
+        distance_km, freq_mhz, base_height_m, mobile_height_m
+    )
+    assert result == pytest.approx(expected_db, abs=0.01)
+
+
+@pytest.mark.parametrize(
+    ("distance_km", "freq_mhz", "base_height_m", "mobile_height_m", "expected_db"),
+    [
+        (1, 1500, 30, 1, 134.91668),
+        (20, 2000, 200, 10, 140.25041),
+    ],
+)
+def test_cost231_boundary_reference_cases(
+    distance_km, freq_mhz, base_height_m, mobile_height_m, expected_db
+):
+    result = cost231_hata_path_loss_db(
+        distance_km, freq_mhz, base_height_m, mobile_height_m
+    )
+    assert result == pytest.approx(expected_db, abs=0.01)
+
+
+@pytest.mark.parametrize(
+    ("field", "bad_value"),
+    [
+        ("distance_km", 0.99),
+        ("distance_km", 20.01),
+        ("freq_mhz", 149.9),
+        ("freq_mhz", 1500.1),
+        ("base_height_m", 29.9),
+        ("base_height_m", 200.1),
+        ("mobile_height_m", 0.9),
+        ("mobile_height_m", 10.1),
+    ],
+)
+def test_hata_rejects_values_outside_each_applicability_range(field, bad_value):
+    values = {
+        "distance_km": 5,
+        "freq_mhz": 900,
+        "base_height_m": 50,
+        "mobile_height_m": 1.5,
+    }
+    values[field] = bad_value
+    with pytest.raises(ValueError):
+        hata_path_loss_db(**values)
+
+
+@pytest.mark.parametrize(
+    ("field", "bad_value"),
+    [
+        ("distance_km", 0.99),
+        ("distance_km", 20.01),
+        ("freq_mhz", 1499.9),
+        ("freq_mhz", 2000.1),
+        ("base_height_m", 29.9),
+        ("base_height_m", 200.1),
+        ("mobile_height_m", 0.9),
+        ("mobile_height_m", 10.1),
+    ],
+)
+def test_cost231_rejects_values_outside_each_applicability_range(field, bad_value):
+    values = {
+        "distance_km": 5,
+        "freq_mhz": 1800,
+        "base_height_m": 50,
+        "mobile_height_m": 1.5,
+    }
+    values[field] = bad_value
+    with pytest.raises(ValueError):
+        cost231_hata_path_loss_db(**values)
+
+
+def test_hata_rejects_unsupported_city_label():
+    with pytest.raises(ValueError):
+        hata_path_loss_db(5, 900, 50, 1.5, city="large_city")
