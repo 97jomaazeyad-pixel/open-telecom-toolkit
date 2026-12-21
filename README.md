@@ -76,6 +76,7 @@ The project's numerical validation records are available here:
 - [Technical Validation Report #001 — FSPL](docs/validation/fspl-validation-report-001.md)
 - [Technical Validation Report #002 — Link Budget](docs/validation/link-budget-validation-report-002.md)
 - [Technical Validation Report #003 — Okumura–Hata and COST-231 Hata](docs/validation/hata-model-validation-report-003.md)
+- [Technical Validation Report #004 — Cell Radius and Hexagonal Cell Count](docs/validation/coverage-and-hexagon-validation-report-004.md)
 
 ## Contributing and security
 
