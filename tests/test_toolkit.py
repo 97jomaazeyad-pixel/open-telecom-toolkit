@@ -277,28 +277,54 @@ def test_hata_rejects_unsupported_city_label():
 
 
 @pytest.mark.parametrize(
-    ("target_loss", "expected_distance_km"),
+    (
+        "target_loss",
+        "freq_mhz",
+        "base_height_m",
+        "mobile_height_m",
+        "expected_distance_km",
+    ),
     [
-        (106.96373357583651, 1.0),
-        (135.86146387005437, 20.0),
+        (106.96373357583651, 150, 30, 1, 1.0),
+        (135.86146387005437, 1500, 200, 10, 20.0),
     ],
 )
-def test_hata_radius_inverse_at_model_boundaries(target_loss, expected_distance_km):
-    radius = cell_radius_km(target_loss, 900, 50, 1.5, model="hata")
+def test_hata_radius_inverse_at_model_boundaries(
+    target_loss, freq_mhz, base_height_m, mobile_height_m, expected_distance_km
+):
+    radius = cell_radius_km(
+        target_loss,
+        freq_mhz,
+        base_height_m,
+        mobile_height_m,
+        model="hata",
+    )
     assert radius == pytest.approx(expected_distance_km, abs=1e-8)
 
 
 @pytest.mark.parametrize(
-    ("target_loss", "expected_distance_km"),
+    (
+        "target_loss",
+        "freq_mhz",
+        "base_height_m",
+        "mobile_height_m",
+        "expected_distance_km",
+    ),
     [
-        (134.91667992092746, 1.0),
-        (140.25041171258434, 20.0),
+        (134.91667992092746, 1500, 30, 1, 1.0),
+        (140.25041171258434, 2000, 200, 10, 20.0),
     ],
 )
 def test_cost231_radius_inverse_at_model_boundaries(
-    target_loss, expected_distance_km
+    target_loss, freq_mhz, base_height_m, mobile_height_m, expected_distance_km
 ):
-    radius = cell_radius_km(target_loss, 1800, 50, 1.5, model="cost231")
+    radius = cell_radius_km(
+        target_loss,
+        freq_mhz,
+        base_height_m,
+        mobile_height_m,
+        model="cost231",
+    )
     assert radius == pytest.approx(expected_distance_km, abs=1e-8)
 
 
