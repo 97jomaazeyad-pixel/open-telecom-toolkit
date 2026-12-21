@@ -269,3 +269,66 @@ def test_cost231_rejects_values_outside_each_applicability_range(field, bad_valu
 def test_hata_rejects_unsupported_city_label():
     with pytest.raises(ValueError):
         hata_path_loss_db(5, 900, 50, 1.5, city="large_city")
+
+
+
+@pytest.mark.parametrize("distance_km", [1.0, 20.0])
+def test_hata_radius_inverse_at_model_boundaries(distance_km):
+    target_loss = hata_path_loss_db(distance_km, 900, 50, 1.5)
+    radius = cell_radius_km(target_loss, 900, 50, 1.5, model="hata")
+    assert radius == pytest.approx(distance_km, abs=1e-8)
+
+
+@pytest.mark.parametrize("distance_km", [1.0, 20.0])
+def test_cost231_radius_inverse_at_model_boundaries(distance_km):
+    target_loss = cost231_hata_path_loss_db(
+        distance_km, 1800, 50, 1.5, metropolitan=True
+    )
+    radius = cell_radius_km(
+        target_loss, 1800, 50, 1.5, model="cost231", metropolitan=True
+    )
+    assert radius == pytest.approx(distance_km, abs=1e-8)
+
+
+@pytest.mark.parametrize("bad_target", [float("nan"), float("inf"), float("-inf")])
+def test_cell_radius_rejects_non_finite_target_loss(bad_target):
+    with pytest.raises(ValueError):
+        cell_radius_km(bad_target, 900, 50, 1.5, model="hata")
+
+
+@pytest.mark.parametrize("bad_model", [None, "unknown"])
+def test_cell_radius_rejects_invalid_model_name(bad_model):
+    with pytest.raises(ValueError):
+        cell_radius_km(130, 900, 50, 1.5, model=bad_model)
+
+
+@pytest.mark.parametrize(
+    ("area_km2", "radius_km", "expected_cells"),
+    [
+        (100, 1, 39),
+        (100, 2, 10),
+        (1, 10, 1),
+    ],
+)
+def test_cells_needed_uses_hexagon_area_and_rounds_up(
+    area_km2, radius_km, expected_cells
+):
+    assert cells_needed(area_km2, radius_km) == expected_cells
+
+
+@pytest.mark.parametrize(
+    ("area_km2", "radius_km"),
+    [
+        (0, 1),
+        (-1, 1),
+        (float("inf"), 1),
+        (float("nan"), 1),
+        (1, 0),
+        (1, -1),
+        (1, float("inf")),
+        (1, float("nan")),
+    ],
+)
+def test_cells_needed_rejects_invalid_area_or_radius(area_km2, radius_km):
+    with pytest.raises(ValueError):
+        cells_needed(area_km2, radius_km)
