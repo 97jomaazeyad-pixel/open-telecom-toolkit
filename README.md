@@ -63,12 +63,13 @@ The formulas and applicability limits are documented in the [Altair WinProp Okum
 - `tests/`: automated regression tests
 - `examples/quickstart.py`: reproducible end-to-end examples
 - `docs/model-assumptions.md`: formulas, units, model limits, and engineering caveats
+- `docs/validation/`: technical validation reports
 - `CHANGELOG.md`: alpha release notes and version history
 - `.github/workflows/tests.yml`: CI on Python 3.10–3.12
 
 ## Worked examples and model notes
 
-Run `python examples/quickstart.py` after installing the package to print reproducible FSPL, link-budget, Hata, COST-231, and cell-count examples. See [model assumptions](docs/model-assumptions.md) for equations, units, and limitations.
+Run `python examples/quickstart.py` after installing the package to print reproducible FSPL, link-budget, Hata, COST-231, and cell-count examples. See [model assumptions](docs/model-assumptions.md) for equations, units, and limitations. The first numerical check is documented in the [FSPL technical validation report](docs/validation/fspl-validation-report-001.md).
 
 ## Contributing and security
 
