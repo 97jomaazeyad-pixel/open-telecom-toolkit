@@ -39,12 +39,14 @@ The conventional limits enforced here are 1500–2000 MHz, 1–20 km, base-stati
 
 ## Cell radius and count
 
-The radius function numerically inverts the distance term of the selected Hata-family formula. It returns a result only when the target path loss corresponds to a distance between 1 and 20 km. The estimated cell count uses ideal hexagonal geometry:
+The radius function numerically inverts the distance term of the selected Hata-family formula by bisection. It returns a result only when the target path loss corresponds to a distance between 1 and 20 km; the model inputs must also remain within the selected model's applicability ranges.
+
+The estimated cell count uses an ideal regular hexagon. Here, radius means the hexagon's circumradius (centre to vertex), which is also the side length of a regular hexagon:
 
 Area_per_hex_cell = (3 sqrt(3) / 2) * radius^2
 Cell_count = ceil(target_area / Area_per_hex_cell)
 
-This geometric approximation does not model cell overlap, irregular boundaries, sectorization, load, interference, terrain, clutter, or antenna patterns.
+The result is a geometric cell-count estimate, not a base-station site count. A site may serve multiple sectors, and actual site layouts are affected by overlap, irregular boundaries, sectorization, terrain, clutter, antenna patterns, traffic, and interference. The simplified area ratio does not model those effects or boundary losses.
 
 ## References
 
