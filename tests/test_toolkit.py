@@ -370,3 +370,29 @@ def test_cells_needed_uses_hexagon_area_and_rounds_up(
 def test_cells_needed_rejects_invalid_area_or_radius(area_km2, radius_km):
     with pytest.raises(ValueError):
         cells_needed(area_km2, radius_km)
+
+
+
+@pytest.mark.parametrize(
+    ("city", "target_loss_db"),
+    [
+        ("urban", 146.94277453884794),
+        ("suburban", 137.00016729060548),
+        ("open", 118.43635645098621),
+    ],
+)
+def test_hata_radius_inverse_supports_each_environment(city, target_loss_db):
+    radius = cell_radius_km(
+        target_loss_db, 900, 50, 1.5, model="hata", city=city
+    )
+    assert radius == pytest.approx(5.0, abs=1e-8)
+
+
+def test_hata_radius_inverse_rejects_unsupported_environment():
+    with pytest.raises(ValueError):
+        cell_radius_km(140, 900, 50, 1.5, model="hata", city="large_city")
+
+
+def test_cost231_radius_inverse_rejects_hata_environment_argument():
+    with pytest.raises(ValueError):
+        cell_radius_km(160, 1800, 50, 1.5, model="cost231", city="urban")
