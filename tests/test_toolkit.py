@@ -157,15 +157,19 @@ def test_cost231_reference_value():
 
 
 def test_hata_radius_inverse_recovers_distance():
-    target_loss = hata_path_loss_db(5, 900, 50, 1.5)
+    # Independently evaluated Hata equation at 5 km, 900 MHz, hb=50 m, hm=1.5 m.
+    target_loss = 146.94277453884794
     radius = cell_radius_km(target_loss, 900, 50, 1.5, model="hata")
-    assert radius == pytest.approx(5.0, abs=1e-6)
+    assert radius == pytest.approx(5.0, abs=1e-8)
 
 
 def test_cost231_radius_inverse_recovers_distance():
-    target_loss = cost231_hata_path_loss_db(5, 1800, 50, 1.5, metropolitan=True)
-    radius = cell_radius_km(target_loss, 1800, 50, 1.5, model="cost231", metropolitan=True)
-    assert radius == pytest.approx(5.0, abs=1e-6)
+    # Independently evaluated COST-231 Hata equation at 5 km, including Cm=3 dB.
+    target_loss = 159.73643571530752
+    radius = cell_radius_km(
+        target_loss, 1800, 50, 1.5, model="cost231", metropolitan=True
+    )
+    assert radius == pytest.approx(5.0, abs=1e-8)
 
 
 def test_radius_rejects_loss_outside_model_distance_range():
@@ -272,22 +276,30 @@ def test_hata_rejects_unsupported_city_label():
 
 
 
-@pytest.mark.parametrize("distance_km", [1.0, 20.0])
-def test_hata_radius_inverse_at_model_boundaries(distance_km):
-    target_loss = hata_path_loss_db(distance_km, 900, 50, 1.5)
+@pytest.mark.parametrize(
+    ("target_loss", "expected_distance_km"),
+    [
+        (106.96373357583651, 1.0),
+        (135.86146387005437, 20.0),
+    ],
+)
+def test_hata_radius_inverse_at_model_boundaries(target_loss, expected_distance_km):
     radius = cell_radius_km(target_loss, 900, 50, 1.5, model="hata")
-    assert radius == pytest.approx(distance_km, abs=1e-8)
+    assert radius == pytest.approx(expected_distance_km, abs=1e-8)
 
 
-@pytest.mark.parametrize("distance_km", [1.0, 20.0])
-def test_cost231_radius_inverse_at_model_boundaries(distance_km):
-    target_loss = cost231_hata_path_loss_db(
-        distance_km, 1800, 50, 1.5, metropolitan=True
-    )
-    radius = cell_radius_km(
-        target_loss, 1800, 50, 1.5, model="cost231", metropolitan=True
-    )
-    assert radius == pytest.approx(distance_km, abs=1e-8)
+@pytest.mark.parametrize(
+    ("target_loss", "expected_distance_km"),
+    [
+        (134.91667992092746, 1.0),
+        (140.25041171258434, 20.0),
+    ],
+)
+def test_cost231_radius_inverse_at_model_boundaries(
+    target_loss, expected_distance_km
+):
+    radius = cell_radius_km(target_loss, 1800, 50, 1.5, model="cost231")
+    assert radius == pytest.approx(expected_distance_km, abs=1e-8)
 
 
 @pytest.mark.parametrize("bad_target", [float("nan"), float("inf"), float("-inf")])
