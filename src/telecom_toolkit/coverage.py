@@ -22,8 +22,13 @@ def cell_radius_km(
     mobile_height_m,
     model="hata",
     metropolitan=False,
+    city=None,
 ):
     """Invert a Hata-family path-loss model for a radius between 1 and 20 km.
+
+    For Okumura-Hata, city may be urban, suburban, or open. If omitted, the
+    small/medium-city urban baseline is used. The COST-231 Hata variant uses
+    its metropolitan flag instead; city must be omitted for that model.
 
     The path loss increases monotonically with distance over the supported
     Hata/COST-231 Hata ranges, so bisection is used.
@@ -33,8 +38,15 @@ def cell_radius_km(
     model_name = model.strip().lower()
     if model_name == "hata":
         fn = hata_path_loss_db
-        kwargs = {}
+        selected_city = "urban" if city is None else city
+        if not isinstance(selected_city, str) or selected_city not in {
+            "urban", "suburban", "open"
+        }:
+            raise ValueError("city must be 'urban', 'suburban', or 'open'")
+        kwargs = {"city": selected_city}
     elif model_name == "cost231":
+        if city is not None:
+            raise ValueError("city applies only to the Okumura-Hata model")
         fn = cost231_hata_path_loss_db
         kwargs = {"metropolitan": metropolitan}
     else:
